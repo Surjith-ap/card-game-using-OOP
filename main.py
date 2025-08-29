@@ -1,14 +1,20 @@
-class Suit:
-    SYMBOL = {"clubs":"♣", "diamonds":"♦", "hearts":"♥", "spades":"♠"}
+from deck import Deck
+from player import Player
+from war_card_game import WarCardGame
 
-    def __init__(self, description):
-        self._description = description
-        self._symbol = Suit.SYMBOL[description.lower()]
+player = Player("suruu", Deck(is_empty=True))
+computer = Player("Computer", Deck(is_empty=True), is_computer=True)
+deck = Deck()
 
-    @property
-    def description(self):
-        return self._description
-    
-    @property
-    def symbol(self):
-        return self._symbol
+game = WarCardGame(player, computer, deck)
+
+game.print_welcome_message()
+
+while not game.check_game_over():
+    game.start_battle()
+    game.print_stats()
+
+    answer = input("\nAre you ready for the next round?\nPress Enter to continue. Enter X to stop.")
+
+    if answer.lower() == "x":
+        break
