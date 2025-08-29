@@ -7,7 +7,7 @@ class Deck:
     SUITS = ("clubs", "diamonds", "hearts", "spades")
 
     def __init__(self, is_empty=False):
-        self.cards = []
+        self._cards = []
 
         if not is_empty:
             self.build()
@@ -35,5 +35,5 @@ class Deck:
             return None
         
     def add(self, card):
-        self.cards.insert(0, card)
+        self._cards.insert(0, card)
 

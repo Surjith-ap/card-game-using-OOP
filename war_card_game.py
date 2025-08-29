@@ -5,7 +5,7 @@ class WarCardGame:
     TIE = 2
     def __init__(self, player, computer, deck):
         self._player =player
-        self._computer - computer
+        self._computer = computer
         self._deck = deck
 
         self.make_initial_decks()
@@ -98,8 +98,8 @@ class WarCardGame:
 
     def print_stats(self):
         print("\n----")
-        print(f"You have {self._player.deck.size} cards on your deck.")
-        print(f"The computer has {self._computer.deck.size} cards on its deck.")
+        print(f"You have {self._player._deck.size} cards on your deck.")
+        print(f"The computer has {self._computer._deck.size} cards on its deck.")
         print("----")
 
     def print_welcome_message(self):
